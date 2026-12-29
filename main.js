@@ -267,6 +267,29 @@
   }
 
   /* ---------------------------------------------------------
+     Work grid sizes: [columns of 6, height at 1440px]. Depends
+     on how many cards are visible, so it re-runs on filter.
+     --------------------------------------------------------- */
+  var GRID_LAYOUTS = {
+    1: [[6, 600]],
+    2: [[3, 500], [3, 500]],
+    3: [[6, 600], [3, 440], [3, 440]],
+    4: [[4, 500], [2, 500], [2, 500], [4, 500]],
+    13: [[4, 500], [2, 500], [2, 500], [4, 500], [3, 440], [3, 440], [4, 500], [2, 500], [2, 500], [4, 500], [2, 500], [2, 500], [2, 500]],
+    14: [[4, 500], [2, 500], [2, 500], [4, 500], [3, 440], [3, 440], [4, 500], [2, 500], [2, 500], [4, 500], [4, 500], [2, 500], [3, 500], [3, 500]]
+  };
+
+  function layoutGrid() {
+    var cards = $$(".grid-work .card:not(.is-hidden)");
+    var cells = GRID_LAYOUTS[cards.length] || [];
+    cards.forEach(function (card, i) {
+      var cell = cells[i] || [3, 440];
+      card.style.setProperty("--span", cell[0]);
+      card.style.setProperty("--h", cell[1]);
+    });
+  }
+
+  /* ---------------------------------------------------------
      Work grid filter
      --------------------------------------------------------- */
   function initFilter() {
@@ -277,9 +300,10 @@
 
     function apply(cat) {
       cards.forEach(function (card) {
-        var match = cat === "all" || card.getAttribute("data-card") === cat;
+        var match = cat === "all" || card.getAttribute("data-card").split(" ").indexOf(cat) !== -1;
         card.classList.toggle("is-hidden", !match);
       });
+      layoutGrid();
       buttons.forEach(function (b) {
         var active = b.getAttribute("data-filter") === cat;
         b.classList.toggle("is-active", active);
@@ -568,6 +592,7 @@
     safe(initLazyVideos, "initLazyVideos");
     safe(initLogoDrift, "initLogoDrift");
     safe(initTilt, "initTilt");
+    safe(layoutGrid, "layoutGrid");
     safe(initFilter, "initFilter");
     safe(initCompare, "initCompare");
     safe(initLightbox, "initLightbox");
