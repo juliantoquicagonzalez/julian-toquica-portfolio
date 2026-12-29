@@ -265,7 +265,8 @@ ul { list-style: none; padding: 0; }
 .hero-home-overlay .eyebrow { margin-bottom: 1.2rem; color: var(--ink); }
 .hero-home-overlay h1 {
   font-size: clamp(4.6rem, 16vw, 13rem);
-  line-height: .85;
+  line-height: 1.2;
+  margin-block: -.1em;
   letter-spacing: 0;
   text-shadow: 0 8px 44px rgba(0,0,0,.5);
   background: linear-gradient(100deg, var(--ink) 55%, var(--accent-2) 130%);
@@ -598,9 +599,6 @@ ul { list-style: none; padding: 0; }
 .card:focus-visible .ph img, .card:focus-visible .ph video { transform: scale(1.07); }
 .card:hover .card-body, .card:focus-visible .card-body { transform: none; }
 .card:hover .card-badges, .card:focus-visible .card-badges { opacity: 1; }
-@media (hover: hover) {
-  .grid-work:hover .card.is-visible:not(:hover) { filter: brightness(.45) saturate(.7); }
-}
 @media (hover: none) {
   .card-body { transform: none; }
   .card-badges { opacity: 1; }
