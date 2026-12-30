@@ -38,7 +38,7 @@ Goblin,goblin/pose-1,assets/img/goblin/pose-1.webp,image,1200 x 1600,webp,180 KB
 Goblin,goblin/pose-2,assets/img/goblin/pose-2.webp,image,1200 x 1600,webp,180 KB,,Dynamic pose 2,Delivered
 Goblin,goblin/pose-3,assets/img/goblin/pose-3.webp,image,1200 x 1600,webp,180 KB,,Dynamic pose 3,Delivered
 Goblin,goblin/turntable-video,assets/img/goblin/turntable-video.mp4,video,1200 x 1600,mp4 (H.264),4.0 MB,"~6-10s, muted loop",360° turntable,Delivered
-Gothic Castle,gothic-castle/card,assets/img/gothic-castle/card.webp,image,1200 x 1500,webp,263 KB,,Home card (4:5 crop of Still 01),Delivered
+Gothic Castle,gothic-castle/card,assets/img/gothic-castle/card.webp,image,1920 x 960,webp,116 KB,,Home card (wide render, cropped by the grid),Delivered
 Gothic Castle,gothic-castle/hero,assets/img/gothic-castle/hero.webp,image,1920 x 960,webp,141 KB,,First frame of the film — hero,Delivered
 Gothic Castle,gothic-castle/castle-film,assets/img/gothic-castle/castle-film.mp4,video,2048 x 1024,mp4 (H.264),3.8 MB,"Dragon film, 23s, with audio (controls)",Dragon film,Delivered
 Gothic Castle,gothic-castle/castle-film-poster,assets/img/gothic-castle/castle-film-poster.webp,image,1920 x 960,webp,89 KB,,Film poster (first frame),Delivered
