@@ -204,7 +204,7 @@
             ioPoster.unobserve(entry.target);
           }
         });
-      }, { rootMargin: "600px 0px" });
+      }, { rootMargin: "1400px 0px" });
       videos.forEach(function (v) { ioPoster.observe(v); });
       return;
     }
@@ -220,7 +220,7 @@
           ioLoad.unobserve(entry.target);
         }
       });
-    }, { rootMargin: "600px 0px" });
+    }, { rootMargin: "1400px 0px" });
     var ioPlay = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
@@ -264,6 +264,78 @@
         card.style.transform = "";
       });
     });
+  }
+
+  /* ---------------------------------------------------------
+     Image reveal on compact project pages: soft focus-in once
+     the picture is loaded and on screen.
+     --------------------------------------------------------- */
+  function initSoftReveal() {
+    if (!document.body.classList.contains("compact")) return;
+    if (!("IntersectionObserver" in window)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    function show(box) {
+      var img = $("img", box);
+      function done() { box.classList.add("is-shown"); }
+      if (img) img.loading = "eager"; // a clipped-away lazy image never loads by itself
+      if (!img || img.complete) return done();
+      img.addEventListener("load", done, { once: true });
+      img.addEventListener("error", done, { once: true });
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        io.unobserve(entry.target);
+        show(entry.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    document.body.classList.add("soft");
+    $$(".project-main .ph").forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------------------------------------------------------
+     Project intro: the whole image, centred, glides up into
+     place while the rest of the page fades in. Any scroll, tap
+     or key skips to the finished page.
+     --------------------------------------------------------- */
+  function initIntro() {
+    var root = document.documentElement;
+    if (!root.classList.contains("intro")) return;
+    var box = $(".project-hero-full > .ph");
+    var img = box && $("img", box);
+    var motion = null;
+    var timer = null;
+    var skipOn = ["wheel", "touchstart", "keydown", "pointerdown"];
+
+    function reveal() { root.classList.remove("intro"); }
+    function stop() {
+      clearTimeout(timer);
+      if (motion) motion.cancel();
+      reveal();
+      skipOn.forEach(function (type) { window.removeEventListener(type, stop); });
+    }
+
+    if (!img || !box.animate || window.scrollY > 10 ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches) return stop();
+    skipOn.forEach(function (type) { window.addEventListener(type, stop, { passive: true }); });
+
+    function start() {
+      if (!root.classList.contains("intro")) return;
+      var offset = Math.max(0, (window.innerHeight - box.offsetHeight) / 2);
+      motion = box.animate(
+        [{ transform: "translateY(" + offset + "px) scale(.94)" }, { transform: "none" }],
+        { duration: 1400, delay: 350, easing: "cubic-bezier(.65,0,.15,1)", fill: "both" }
+      );
+      motion.onfinish = stop;
+      timer = setTimeout(reveal, 1150); // text arrives while the image is still settling
+      box.classList.add("is-intro");
+    }
+
+    if (img.decode) img.decode().then(start, start);
+    else if (img.complete) start();
+    else img.addEventListener("load", start, { once: true });
   }
 
   /* ---------------------------------------------------------
@@ -422,6 +494,78 @@
     var lastFocused = null;
     var currentIndex = -1;
 
+    // Zoom: click toggles, wheel and pinch scale around the pointer, drag pans.
+    function enableZoom(img) {
+      var MAX = 4;
+      var scale = 1, x = 0, y = 0;
+      var pointers = {};
+      var moved = false;
+      var last = null;
+
+      function apply() {
+        // keep the picture from being dragged completely off its frame
+        var limitX = img.offsetWidth * (scale - 1) / 2;
+        var limitY = img.offsetHeight * (scale - 1) / 2;
+        x = Math.max(-limitX, Math.min(limitX, x));
+        y = Math.max(-limitY, Math.min(limitY, y));
+        img.style.transform = scale > 1 ? "translate(" + x + "px," + y + "px) scale(" + scale + ")" : "";
+        img.classList.toggle("is-zoomed", scale > 1);
+      }
+      function zoomAt(next, clientX, clientY) {
+        next = Math.max(1, Math.min(MAX, next));
+        var r = img.getBoundingClientRect();
+        var dx = clientX - (r.left + r.width / 2);
+        var dy = clientY - (r.top + r.height / 2);
+        x -= dx * (next / scale - 1);
+        y -= dy * (next / scale - 1);
+        scale = next;
+        if (scale === 1) { x = 0; y = 0; }
+        apply();
+      }
+      // midpoint and spread of the fingers (or the mouse) currently down
+      function gesture() {
+        var list = Object.keys(pointers).map(function (id) { return pointers[id]; });
+        if (!list.length) return null;
+        var a = list[0], b = list[1] || list[0];
+        return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, spread: Math.hypot(a.x - b.x, a.y - b.y), count: list.length };
+      }
+
+      img.addEventListener("wheel", function (e) {
+        e.preventDefault();
+        zoomAt(scale * Math.exp(-e.deltaY * 0.0022), e.clientX, e.clientY);
+      }, { passive: false });
+      img.addEventListener("pointerdown", function (e) {
+        if (!Object.keys(pointers).length) moved = false;
+        pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+        img.setPointerCapture(e.pointerId);
+        last = gesture();
+      });
+      img.addEventListener("pointermove", function (e) {
+        if (!pointers[e.pointerId]) return;
+        pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+        var now = gesture();
+        if (Math.hypot(now.x - last.x, now.y - last.y) > 2 || Math.abs(now.spread - last.spread) > 2) moved = true;
+        if (!moved) return;
+        img.classList.add("is-dragging");
+        if (now.count > 1 && last.spread) zoomAt(scale * now.spread / last.spread, now.x, now.y);
+        x += now.x - last.x;
+        y += now.y - last.y;
+        last = now;
+        apply();
+      });
+      function release(e) {
+        delete pointers[e.pointerId];
+        last = gesture();
+        if (!last) img.classList.remove("is-dragging");
+      }
+      img.addEventListener("pointerup", release);
+      img.addEventListener("pointercancel", release);
+      img.addEventListener("click", function (e) {
+        if (moved) return;
+        zoomAt(scale > 1 ? 1 : 2.5, e.clientX, e.clientY);
+      });
+    }
+
     function open(source) {
       currentIndex = candidates.indexOf(source);
       inner.innerHTML = "";
@@ -431,6 +575,8 @@
       clone.removeAttribute("tabindex");
       clone.removeAttribute("role");
       inner.appendChild(clone);
+      var clonedImg = clone.querySelector("img");
+      if (clonedImg) { clonedImg.loading = "eager"; enableZoom(clonedImg); }
       var clonedVideo = clone.tagName === "VIDEO" ? clone : clone.querySelector("video");
       if (clonedVideo) {
         if (clonedVideo.dataset.src) {
@@ -595,6 +741,8 @@
     safe(initLogoDrift, "initLogoDrift");
     safe(initTilt, "initTilt");
     safe(layoutGrid, "layoutGrid");
+    safe(initSoftReveal, "initSoftReveal");
+    safe(initIntro, "initIntro");
     safe(initFilter, "initFilter");
     safe(initCompare, "initCompare");
     safe(initLightbox, "initLightbox");
