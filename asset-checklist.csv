@@ -32,37 +32,31 @@ Bubbles and Friends,bubbles-environments/twoplus-frame,assets/img/bubbles-enviro
 Bubbles and Friends,bubbles-environments/twoplus-render,assets/img/bubbles-environments/twoplus-render.webp,image,1920 x 1080,webp,200 KB,,Clean render,Delivered
 Bubbles and Friends,bubbles-environments/hero,assets/img/bubbles-environments/hero.webp,image,2400 x 1350,webp,320 KB,,Intro frame — several sets together,Delivered
 Bubbles and Friends,bubbles-environments/montage-video,assets/img/bubbles-environments/montage-video.mp4,video,3840 x 2160,mp4 (H.264),4.0 MB,"~10-15s, muted",Episode montage (10–15s),Delivered
-Forest Castle,castillo-bosque/assembly-video,assets/img/castillo-bosque/assembly-video.mp4,video,1920 x 1080,mp4 (H.264),4.0 MB,"~6-10s, muted loop",Two-stage assembly loop,Pending
-Forest Castle,castillo-bosque/clay,assets/img/castillo-bosque/clay.webp,image,1920 x 1080,webp,200 KB,,Clay pass,Pending
-Forest Castle,castillo-bosque/detail-2,assets/img/castillo-bosque/detail-2.webp,image,1200 x 1500,webp,180 KB,,Foreground tree/rock frame,Pending
-Forest Castle,castillo-bosque/detail-3,assets/img/castillo-bosque/detail-3.webp,image,1200 x 1500,webp,180 KB,,Valley &amp; mountain backdrop,Pending
-Forest Castle,castillo-bosque/detail-front,assets/img/castillo-bosque/detail-front.webp,image,1200 x 1500,webp,180 KB,,"Frontal view, closer",Pending
-Forest Castle,castillo-bosque/final,assets/img/castillo-bosque/final.webp,image,1920 x 1080,webp,200 KB,,Final render,Pending
-Forest Castle,castillo-bosque/hero,assets/img/castillo-bosque/hero.webp,image,2400 x 1350,webp,320 KB,,Final render — full composition,Pending
-Medieval Street Castle,castillo-calle-medieval/assembly-video,assets/img/castillo-calle-medieval/assembly-video.mp4,video,1920 x 1080,mp4 (H.264),4.0 MB,"~6-10s, muted loop",Two-stage assembly loop,Pending
-Medieval Street Castle,castillo-calle-medieval/hero,assets/img/castillo-calle-medieval/hero.webp,image,2400 x 1350,webp,320 KB,,Final render — castle assembled in the medieval street,Pending
-Medieval Street Castle,castillo-calle-medieval/kit-base-1,assets/img/castillo-calle-medieval/kit-base-1.webp,image,800 x 800,webp,70 KB,,Base variant A,Pending
-Medieval Street Castle,castillo-calle-medieval/kit-base-2,assets/img/castillo-calle-medieval/kit-base-2.webp,image,800 x 800,webp,70 KB,,Base variant B,Pending
-Medieval Street Castle,castillo-calle-medieval/kit-door-1,assets/img/castillo-calle-medieval/kit-door-1.webp,image,800 x 800,webp,70 KB,,Door A,Pending
-Medieval Street Castle,castillo-calle-medieval/kit-door-2,assets/img/castillo-calle-medieval/kit-door-2.webp,image,800 x 800,webp,70 KB,,Door B,Pending
-Medieval Street Castle,castillo-calle-medieval/kit-tower-mid-1,assets/img/castillo-calle-medieval/kit-tower-mid-1.webp,image,800 x 800,webp,70 KB,,Tower mid A,Pending
-Medieval Street Castle,castillo-calle-medieval/kit-tower-mid-2,assets/img/castillo-calle-medieval/kit-tower-mid-2.webp,image,800 x 800,webp,70 KB,,Tower mid B,Pending
-Medieval Street Castle,castillo-calle-medieval/kit-tower-mid-3,assets/img/castillo-calle-medieval/kit-tower-mid-3.webp,image,800 x 800,webp,70 KB,,Tower mid C,Pending
-Medieval Street Castle,castillo-calle-medieval/kit-tower-top-1,assets/img/castillo-calle-medieval/kit-tower-top-1.webp,image,800 x 800,webp,70 KB,,Tower top A,Pending
-Medieval Street Castle,castillo-calle-medieval/kit-tower-top-2,assets/img/castillo-calle-medieval/kit-tower-top-2.webp,image,800 x 800,webp,70 KB,,Tower top B,Pending
-Medieval Street Castle,castillo-calle-medieval/kit-tower-top-3,assets/img/castillo-calle-medieval/kit-tower-top-3.webp,image,800 x 800,webp,70 KB,,Tower top C,Pending
-Medieval Street Castle,castillo-calle-medieval/kit-tower-top-4,assets/img/castillo-calle-medieval/kit-tower-top-4.webp,image,800 x 800,webp,70 KB,,Tower top D,Pending
-Medieval Street Castle,castillo-calle-medieval/kit-tower-top-5,assets/img/castillo-calle-medieval/kit-tower-top-5.webp,image,800 x 800,webp,70 KB,,Tower top E,Pending
-Medieval Street Castle,castillo-calle-medieval/kit-wall,assets/img/castillo-calle-medieval/kit-wall.webp,image,800 x 800,webp,70 KB,,Wall segment,Pending
-Medieval Street Castle,castillo-calle-medieval/kit-window-1,assets/img/castillo-calle-medieval/kit-window-1.webp,image,800 x 800,webp,70 KB,,Window block A,Pending
-Medieval Street Castle,castillo-calle-medieval/kit-window-2,assets/img/castillo-calle-medieval/kit-window-2.webp,image,800 x 800,webp,70 KB,,Window block B,Pending
-Medieval Street Castle,castillo-calle-medieval/reconfig-video,assets/img/castillo-calle-medieval/reconfig-video.mp4,video,1920 x 1080,mp4 (H.264),4.0 MB,"~6-10s, muted loop",Short clip — 2-3 kit reconfigurations,Pending
 Goblin,goblin/commercial-video,assets/img/goblin/commercial-video.mp4,video,1920 x 1080,mp4 (H.264),15.0 MB,"full length, with audio",Final piece / aired,Delivered
 Goblin,goblin/hero,assets/img/goblin/hero.webp,image,2400 x 1350,webp,320 KB,,"Best clean render — dynamic pose, no background",Delivered
 Goblin,goblin/pose-1,assets/img/goblin/pose-1.webp,image,1200 x 1600,webp,180 KB,,Dynamic pose 1,Delivered
 Goblin,goblin/pose-2,assets/img/goblin/pose-2.webp,image,1200 x 1600,webp,180 KB,,Dynamic pose 2,Delivered
 Goblin,goblin/pose-3,assets/img/goblin/pose-3.webp,image,1200 x 1600,webp,180 KB,,Dynamic pose 3,Delivered
 Goblin,goblin/turntable-video,assets/img/goblin/turntable-video.mp4,video,1200 x 1600,mp4 (H.264),4.0 MB,"~6-10s, muted loop",360° turntable,Delivered
+Gothic Castle,gothic-castle/card,assets/img/gothic-castle/card.webp,image,1200 x 1500,webp,263 KB,,Home card (4:5 crop of Still 01),Delivered
+Gothic Castle,gothic-castle/hero,assets/img/gothic-castle/hero.webp,image,1920 x 960,webp,141 KB,,First frame of the film — hero,Delivered
+Gothic Castle,gothic-castle/castle-film,assets/img/gothic-castle/castle-film.mp4,video,2048 x 1024,mp4 (H.264),3.8 MB,"Dragon film, 23s, with audio (controls)",Dragon film,Delivered
+Gothic Castle,gothic-castle/castle-film-poster,assets/img/gothic-castle/castle-film-poster.webp,image,1920 x 960,webp,89 KB,,Film poster (first frame),Delivered
+Gothic Castle,gothic-castle/toolkit-01,assets/img/gothic-castle/toolkit-01.webp,image,1920 x 1080,webp,106 KB,,Toolkit — General,Delivered
+Gothic Castle,gothic-castle/toolkit-02,assets/img/gothic-castle/toolkit-02.webp,image,1920 x 1080,webp,121 KB,,Toolkit — Gates,Delivered
+Gothic Castle,gothic-castle/toolkit-03,assets/img/gothic-castle/toolkit-03.webp,image,1920 x 1080,webp,77 KB,,Toolkit — Domes and spires,Delivered
+Gothic Castle,gothic-castle/toolkit-04,assets/img/gothic-castle/toolkit-04.webp,image,1920 x 1080,webp,88 KB,,Toolkit — Tower tops,Delivered
+Gothic Castle,gothic-castle/toolkit-05,assets/img/gothic-castle/toolkit-05.webp,image,1920 x 1080,webp,62 KB,,"Toolkit — Mids, bases and spaces",Delivered
+Gothic Castle,gothic-castle/toolkit-06,assets/img/gothic-castle/toolkit-06.webp,image,1920 x 1080,webp,75 KB,,Toolkit — Walls,Delivered
+Gothic Castle,gothic-castle/toolkit-07,assets/img/gothic-castle/toolkit-07.webp,image,1920 x 1080,webp,138 KB,,Toolkit — Rampart and bridge,Delivered
+Gothic Castle,gothic-castle/toolkit-08,assets/img/gothic-castle/toolkit-08.webp,image,1920 x 1080,webp,44 KB,,Toolkit — Roofs and finials,Delivered
+Gothic Castle,gothic-castle/toolkit-09,assets/img/gothic-castle/toolkit-09.webp,image,1920 x 1080,webp,102 KB,,Toolkit — Towers,Delivered
+Gothic Castle,gothic-castle/toolkit-10,assets/img/gothic-castle/toolkit-10.webp,image,1920 x 1080,webp,189 KB,,Toolkit — Facades,Delivered
+Gothic Castle,gothic-castle/still-02,assets/img/gothic-castle/still-02.webp,image,1920 x 960,webp,142 KB,,Still 02,Delivered
+Gothic Castle,gothic-castle/still-05,assets/img/gothic-castle/still-05.webp,image,1920 x 960,webp,236 KB,,Still 05,Delivered
+Gothic Castle,gothic-castle/still-07,assets/img/gothic-castle/still-07.webp,image,1920 x 960,webp,223 KB,,Still 07,Delivered
+Gothic Castle,gothic-castle/making-of,assets/img/gothic-castle/making-of.mp4,video,2048 x 1024,mp4 (H.264),3.3 MB,"Clay making-of, 18s, with audio (controls)",Clay making-of,Delivered
+Gothic Castle,gothic-castle/making-of-poster,assets/img/gothic-castle/making-of-poster.webp,image,1920 x 960,webp,44 KB,,Making-of poster,Delivered
 Gum House,gum-house/assembly-video,assets/img/gum-house/assembly-video.mp4,video,1920 x 1080,mp4 (H.264),4.8 MB,"15s, muted loop",Layer assembly loop,Delivered
 Gum House,gum-house/clay,assets/img/gum-house/clay.webp,image,1920 x 1080,webp,200 KB,,Clay pass,Delivered
 Gum House,gum-house/detail-props,assets/img/gum-house/detail-props.webp,image,1920 x 1080,webp,200 KB,,Props &amp; plants corner,Delivered
